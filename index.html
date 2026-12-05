@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar and the screens start below it). -->
+  <title>Kroppen och sinnena med Kotten – peka, lyssna och sortera</title>
+  <meta name="description" content="För förskolan: hitta kroppsdelar på ett barn, välj vilket sinne du använder och visa vad kroppen behöver. Allt läses upp, inget behöver läsas.">
+  <meta name="theme-color" content="#2f7a6b">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="pips" id="pips" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" hidden></div>
+      <span class="spacer"></span>
+      <button class="icon-button" id="home" type="button" aria-label="Tillbaka till lekarna" hidden>🏠</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: three games, chosen by their pictures -->
+    <section class="screen" id="start">
+      <div class="hello">
+        <button class="kotten-talk" id="hello" type="button" aria-label="Kotten säger hej – tryck för att höra">
+          <img src="bilder/kotten/hej.svg" alt="">
+        </button>
+        <h1>Kroppen och sinnena <span>med Kotten</span></h1>
+      </div>
+      <div class="games">
+        <button class="game" type="button" data-game="kropp" aria-label="Lek 1: Var är kroppsdelen?">
+          <span class="game-pic" id="pic-kropp"></span>
+          <span class="game-name">Var är …?</span>
+          <span class="game-stars" data-stars="kropp" aria-hidden="true"></span>
+        </button>
+        <button class="game" type="button" data-game="sinnen" aria-label="Lek 2: Vilket sinne använder du?">
+          <span class="game-pic duo"><img src="bilder/oga.svg" alt=""><img src="bilder/ora.svg" alt=""></span>
+          <span class="game-name">Sinnena</span>
+          <span class="game-stars" data-stars="sinnen" aria-hidden="true"></span>
+        </button>
+        <button class="game" type="button" data-game="behov" aria-label="Lek 3: Vad behöver kroppen?">
+          <span class="game-pic duo"><img src="bilder/sova.svg" alt=""><img src="bilder/ata.svg" alt=""></span>
+          <span class="game-name">Vad behöver kroppen?</span>
+          <span class="game-stars" data-stars="behov" aria-hidden="true"></span>
+        </button>
+      </div>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar (Lpfö 18).</b> Förskolan ska ge barnen möjlighet att utveckla sin kroppsuppfattning och motorik och förstå hur viktigt det är att ta hand om sin hälsa och sitt välbefinnande. Appen tränar att känna igen och benämna kroppsdelar, att upptäcka och samtala om de fem sinnena (se, höra, lukta, smaka, känna) – en början på naturvetenskap – och vad kroppen behöver: sömn, mat, vatten, rörelse och rena händer. Orden för kroppsdelar och sinnen ger barnet nya begrepp att tänka och prata med.</p>
+        <p><b>Så leker ni.</b> Tre lekar med fem uppgifter var. Allt läses upp av Kotten och visas med bilder – barnet behöver inte kunna läsa. Barnet trycker på kroppen eller på en bild, eller drar bilden dit. Blir det fel får barnet en ledtråd och ett nytt försök; efter två försök visar Kotten svaret. Ingen tid, inga poäng att förlora.</p>
+        <p><b>Prata om det tillsammans.</b></p>
+        <ul>
+          <li>Gör rörelserna på riktigt: när Kotten säger ”klappa på dina knän” – klappa båda två.</li>
+          <li>Leta sinnen i vardagen: lukta på maten, lyssna med stängda ögon, känn på något mjukt och något strävt. Fråga: ”Vad använde du nu?”</li>
+          <li>Prata om den egna kroppen: ”Hur känns det när du är trött? Eller törstig?” Vad gör vi då?</li>
+        </ul>
+        <p>Barnen på bilderna har olika hudfärg och hår, och kroppen visas med t-shirt och shorts – inget intimt.</p>
+        <p><b>Inget sparas</b> utom hur långt barnet har kommit, och bara på den här enheten. Inga konton, ingen reklam, inga uppgifter om barnet.</p>
+        <p>Bilder: Kotten från Skolappar, barnfiguren ritad i appen, övriga bilder från Shipholm. Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+      </details>
+      <p class="facts">Förskola, 3–5 år · kroppen, hälsa och sinnena</p>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- Playing: Kotten says the task, the stage holds the figure or the pictures -->
+    <section class="screen" id="play" hidden>
+      <div class="coach">
+        <button class="kotten-talk" id="repeat" type="button" aria-label="Hör frågan igen">
+          <img id="coach-img" src="bilder/kotten/vantar.svg" alt="">
+          <span class="ear" aria-hidden="true">🔈</span>
+        </button>
+        <p class="say" id="say" aria-live="polite"></p>
+      </div>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, play again or choose another game -->
+    <section class="screen" id="done" hidden>
+      <div class="cheer">
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <img src="bilder/kotten/jublar.svg" alt="Kotten jublar">
+      </div>
+      <p class="stars" id="result" aria-label="Fem stjärnor"></p>
+      <div class="end-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="secondary" id="others" type="button" aria-label="Välj en annan lek">🏠 <span>Andra lekar</span></button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

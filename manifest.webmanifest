@@ -1,0 +1,11 @@
+{
+  "name": "Kroppen och sinnena med Kotten",
+  "short_name": "Sinnena",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6ea",
+  "theme_color": "#2f7a6b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

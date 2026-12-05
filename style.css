@@ -1,0 +1,169 @@
+/* Kroppen och sinnena med Kotten. iPad first; everything scales with the screen. */
+:root {
+  --bg: #fbf6ea;
+  --ink: #2b2633;
+  --brand: #2f7a6b;
+  --brand-dark: #1f5348;
+  --right: #23845f;
+  --wrong: #b5651d;
+  --glow: #f4b400;
+  --card: #ffffff;
+  --unit: clamp(14px, 2.4vmin, 24px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--unit);
+  color: var(--ink);
+  background: var(--bg);
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+img { -webkit-user-drag: none; user-select: none; }
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 0.6);
+  padding: calc(8px + env(safe-area-inset-top)) calc(var(--unit) + env(safe-area-inset-right))
+           calc(var(--unit) * 0.8 + env(safe-area-inset-bottom)) calc(var(--unit) + env(safe-area-inset-left));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Kotten, Skolappar's home button, floats in the top left corner: the bar starts to the right of it,
+   and the bar is 80 px high, so whatever comes below starts under Kotten's corner. */
+.bar { display: flex; align-items: center; gap: calc(var(--unit) * 0.6); min-height: calc(80px - 8px); padding-left: max(0px, calc(88px - var(--unit))); flex: none; }
+.spacer { flex: 1; }
+.pips { display: flex; gap: 0.4em; align-items: center; }
+.pips[hidden] { display: none; }
+.pip { width: 1.5em; height: 1.5em; border-radius: 50%; border: 0.16em solid #cdbf9f; background: #fff; display: grid; place-items: center; font-size: 1em; color: #fff; line-height: 1; }
+.pip.full { background: var(--glow); border-color: #c98f00; color: #6b4a00; }
+.pip.now { border-color: var(--brand); box-shadow: 0 0 0 0.15em #2f7a6b44; }
+
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--unit); text-align: center; min-height: 0; }
+.screen[hidden] { display: none; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; background: none; }
+button:focus-visible { outline: 0.2em solid var(--brand); outline-offset: 0.15em; }
+.icon-button { width: 60px; height: 60px; flex: none; border-radius: 50%; font-size: 1.5em; background: var(--card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
+.icon-button[hidden] { display: none; }
+
+/* ---- start ---- */
+#start { overflow-y: auto; justify-content: safe center; padding-bottom: var(--unit); }
+.hello { display: flex; align-items: center; gap: var(--unit); }
+.kotten-talk { position: relative; flex: none; border-radius: 50%; }
+.hello .kotten-talk img { width: clamp(90px, 16vmin, 150px); display: block; }
+h1 { margin: 0; font-size: 1.9em; line-height: 1.1; text-align: left; color: var(--brand-dark); }
+h1 span { display: block; font-size: 0.7em; font-weight: 600; color: var(--ink); opacity: 0.75; }
+.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--unit); width: min(100%, 60em); }
+.game {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+  padding: calc(var(--unit) * 0.8); border-radius: 1.4em; background: var(--card);
+  box-shadow: 0 0.3em 0 #e3d8bf, 0 0.4em 1em rgb(0 0 0 / 0.06); min-height: 120px;
+}
+.game:active { transform: translateY(0.15em); box-shadow: 0 0.12em 0 #e3d8bf; }
+.game-pic { height: clamp(110px, 24vmin, 230px); width: 100%; display: flex; justify-content: center; align-items: center; gap: 4%; }
+.game-pic svg { height: 100%; width: auto; }
+.game-pic.duo img { height: 72%; width: 46%; object-fit: contain; }
+.game-name { font-weight: 700; font-size: 1.15em; }
+.game-stars { min-height: 1.2em; font-size: 0.9em; letter-spacing: 0.05em; }
+
+/* phones held upright: the games stack, each a wide card with the picture on the left */
+@media (max-width: 600px) and (orientation: portrait) {
+  .games { grid-template-columns: 1fr; gap: calc(var(--unit) * 0.8); }
+  .game { flex-direction: row; justify-content: flex-start; text-align: left; gap: 0.8em; }
+  .game-pic { width: 42%; height: 108px; flex: none; }
+  .game-name { flex: 1; }
+  .game-stars { position: absolute; }
+  .game { position: relative; }
+  .game-stars { right: 0.8em; bottom: 0.4em; }
+  h1 { font-size: 1.6em; }
+}
+
+.facts { margin: 0; font-size: 0.85rem; opacity: 0.75; }
+.adult { margin: 0 auto; max-width: 40rem; width: 100%; text-align: left; background: #fff; border-radius: 14px; padding: 0.4rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 0.9rem; line-height: 1.45; user-select: text; -webkit-user-select: text; }
+.adult summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.5em; list-style: none; }
+.adult summary::-webkit-details-marker { display: none; }
+.adult summary::before { content: '▸'; transition: transform 0.2s; }
+.adult[open] summary::before { transform: rotate(90deg); }
+.adult p, .adult ul { margin: 0.5rem 0; }
+.adult li { margin: 0.25rem 0; }
+.version { margin: 0; font-size: 0.75rem; opacity: 0.6; }
+
+/* ---- play ---- */
+#play { flex-direction: row; align-items: stretch; gap: var(--unit); }
+.coach { flex: none; width: clamp(130px, 20vw, 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; }
+.coach .kotten-talk { width: 100%; max-width: 180px; padding: 0.4em; background: var(--card); border-radius: 1.4em; box-shadow: 0 0.25em 0 #e3d8bf; }
+.coach .kotten-talk img { width: 100%; display: block; }
+.ear { position: absolute; right: -0.3em; bottom: -0.3em; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 1.1em; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
+.say { margin: 0; font-size: 0.85em; line-height: 1.3; opacity: 0.8; max-width: 14em; }
+.stage { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--unit); }
+
+.figure-box { height: 100%; width: 100%; display: flex; justify-content: center; align-items: center; min-height: 0; }
+.figure-box svg { height: 100%; max-height: 100%; max-width: 100%; touch-action: none; cursor: pointer; }
+.figure .mark circle { fill: none; stroke-width: 6; }
+.figure .mark.right circle { stroke: var(--right); stroke-width: 8; }
+.figure .mark.wrong circle { stroke: var(--wrong); stroke-dasharray: 8 6; }
+.figure .mark text { font-size: 34px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+.figure .mark.right text { fill: var(--right); }
+.figure .mark.wrong text { fill: var(--wrong); }
+.figure .glow { fill: #f4b40033; stroke: var(--glow); stroke-width: 7; stroke-dasharray: 12 8; animation: pulse 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+
+.thing { flex: 1 1 auto; min-height: 0; width: min(100%, 26em); display: flex; justify-content: center; align-items: center; background: var(--card); border-radius: 1.6em; padding: calc(var(--unit) * 0.6); box-shadow: 0 0.3em 0 #e3d8bf; border: 0.2em dashed transparent; transition: border-color 0.15s; }
+.thing img { max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; display: block; }
+.thing.over { border-color: var(--brand); }
+.thing.happy { animation: bounce 0.6s ease-out; }
+.options { flex: none; display: flex; justify-content: center; gap: var(--unit); width: 100%; }
+.option {
+  position: relative; flex: 0 1 auto; width: clamp(96px, 22vmin, 200px); aspect-ratio: 1; padding: 0.5em;
+  border-radius: 1.4em; background: var(--card); box-shadow: 0 0.3em 0 #e3d8bf; border: 0.2em solid transparent;
+  touch-action: none;
+}
+.option img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.option:active { transform: translateY(0.12em); }
+.option.lifted { opacity: 0.35; }
+.option.right { border-color: var(--right); background: #e3f4ec; }
+.option.wrong { border-color: var(--wrong); background: #f8e6d4; animation: shake 0.4s; opacity: 0.6; }
+.option.glow { border-color: var(--glow); border-style: dashed; animation: pulse 1s ease-in-out infinite alternate; }
+.sign { position: absolute; right: -0.3em; top: -0.3em; width: 1.8em; height: 1.8em; border-radius: 50%; display: none; place-items: center; font-weight: 800; font-size: 1.1em; color: #fff; }
+.option.right .sign { display: grid; background: var(--right); }
+.option.wrong .sign { display: grid; background: var(--wrong); }
+.ghost { position: fixed; z-index: 50; pointer-events: none; margin: 0; box-shadow: 0 0.8em 1.6em rgb(0 0 0 / 0.25); }
+
+/* upright screens: Kotten above, the stage below */
+@media (orientation: portrait) {
+  #play { flex-direction: column; }
+  .coach { width: 100%; flex-direction: row; justify-content: center; gap: var(--unit); }
+  .coach .kotten-talk { width: clamp(84px, 14vh, 130px); }
+  .say { text-align: left; max-width: 16em; font-size: 0.9em; }
+  .option { width: clamp(100px, 28vw, 210px); }
+  .options.n2 .option { width: clamp(110px, 36vw, 240px); }
+}
+
+/* ---- done ---- */
+.cheer { position: relative; width: clamp(180px, 34vmin, 320px); aspect-ratio: 1; }
+.cheer img { width: 100%; display: block; position: relative; }
+.burst { position: absolute; inset: 0; }
+.burst span { position: absolute; left: 50%; top: 50%; font-size: 1.8em; animation: burst 1.2s ease-out both; }
+.stars { margin: 0; font-size: 2.2em; color: #d49a00; letter-spacing: 0.1em; }
+.end-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--unit); }
+.primary, .secondary {
+  min-height: 76px; min-width: 7em; padding: 0.5em 1.4em; border-radius: 99px;
+  font-size: 1.5em; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4em;
+}
+.primary { color: #fff; background: var(--brand); box-shadow: 0 0.22em 0 var(--brand-dark); }
+.secondary { background: var(--card); box-shadow: 0 0.22em 0 #e3d8bf; }
+.primary span, .secondary span { font-size: 0.75em; }
+.primary:active, .secondary:active { transform: translateY(0.12em); }
+
+@keyframes burst { from { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } 30% { opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 1; } }
+@keyframes shake { 20% { transform: translateX(-0.3em) rotate(-3deg); } 60% { transform: translateX(0.3em) rotate(3deg); } }
+@keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes bounce { 40% { transform: scale(1.06); } }
+.wiggle { animation: shake 0.45s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
